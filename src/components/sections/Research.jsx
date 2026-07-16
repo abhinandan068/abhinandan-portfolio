@@ -1,10 +1,14 @@
-import { motion } from 'framer-motion'
-import { FileText } from 'lucide-react'
+import { lazy, Suspense, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import { research } from '../../data/research'
 import SectionHeading from '../ui/SectionHeading'
-import Badge from '../ui/Badge'
+import ResearchCard from '../research/ResearchCard'
+
+const ResearchModal = lazy(() => import('../research/ResearchModal'))
 
 export default function Research() {
+  const [selectedPaper, setSelectedPaper] = useState(null)
+
   return (
     <section id="research" className="py-24 sm:py-32 bg-card/30">
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
@@ -19,38 +23,27 @@ export default function Research() {
 
           <div className="space-y-10">
             {research.map((paper, i) => (
-              <motion.div
+              <ResearchCard
                 key={paper.id}
-                initial={{ opacity: 0, x: -24 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, delay: i * 0.15, ease: 'easeOut' }}
-                className="relative"
-              >
-                <span className="absolute -left-8 sm:-left-10 top-1.5 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-primary to-secondary ring-4 ring-bg" />
-
-                <div className="glass rounded-2xl p-6">
-                  <div className="flex items-start gap-3 mb-2">
-                    <FileText className="text-primary shrink-0 mt-1" size={18} />
-                    <h3 className="font-display font-semibold text-text text-lg">
-                      {paper.title}
-                    </h3>
-                  </div>
-                  <p className="text-text-muted text-sm leading-relaxed mb-4 ml-[30px]">
-                    {paper.description}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-3 ml-[30px]">
-                    <Badge tone="secondary">{paper.venue}</Badge>
-                    <Badge tone={paper.status === 'Presented' ? 'accent' : 'muted'}>
-                      {paper.status}
-                    </Badge>
-                  </div>
-                </div>
-              </motion.div>
+                paper={paper}
+                index={i}
+                onOpen={setSelectedPaper}
+              />
             ))}
           </div>
         </div>
       </div>
+
+      <AnimatePresence>
+        {selectedPaper && (
+          <Suspense fallback={null}>
+            <ResearchModal
+              paper={selectedPaper}
+              onClose={() => setSelectedPaper(null)}
+            />
+          </Suspense>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
