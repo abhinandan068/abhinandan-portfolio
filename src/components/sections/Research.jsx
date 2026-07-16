@@ -10,8 +10,8 @@ export default function Research() {
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
         <SectionHeading
           eyebrow="Research"
-          title="Applied ML research"
-          subtitle="Ongoing work applying machine learning to real-world clinical and disaster-response data."
+          title="My Research"
+          subtitle="Research applying machine learning to real-world clinical and disaster-response data."
         />
 
         <div className="relative pl-8 sm:pl-10">
