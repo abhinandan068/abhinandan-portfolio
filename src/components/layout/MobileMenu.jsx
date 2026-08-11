@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import ThemeToggle from '../ui/ThemeToggle'
 
 export default function MobileMenu({ open, links, activeId, onNavigate }) {
   return (
@@ -21,7 +22,7 @@ export default function MobileMenu({ open, links, activeId, onNavigate }) {
               >
                 <button
                   onClick={() => onNavigate(link.id)}
-                  className={`w-full text-left py-3 text-base font-medium border-b border-white/5 transition-colors ${
+                  className={`w-full text-left py-3 text-base font-medium border-b border-black/5 dark:border-white/5 transition-colors ${
                     activeId === link.id ? 'text-primary' : 'text-text-muted'
                   }`}
                 >
@@ -30,6 +31,19 @@ export default function MobileMenu({ open, links, activeId, onNavigate }) {
               </motion.li>
             ))}
           </ul>
+
+          {/* Theme toggle row */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: links.length * 0.05 + 0.05 }}
+            className="flex items-center justify-between px-6 py-4 border-t border-black/5 dark:border-white/5"
+          >
+            <span className="text-sm font-medium text-text-muted">
+              Switch theme
+            </span>
+            <ThemeToggle />
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

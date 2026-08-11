@@ -79,7 +79,7 @@ export default function Contact() {
                 >
                   <FaGithub size={18} /> {profile.githubHandle}
                 </a>
-                <span className="w-px h-4 bg-white/10" />
+                <span className="w-px h-4 bg-black/10 dark:bg-white/10" />
                 <a
                   href={profile.linkedin}
                   target="_blank"
@@ -105,7 +105,7 @@ export default function Contact() {
                     type="text"
                     value={form.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-text placeholder:text-text-muted/50 focus:border-primary/60 outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-text placeholder:text-text-muted/50 focus:border-primary/60 outline-none transition-colors"
                     placeholder="Your name"
                   />
                   {errors.name && <p className="text-red-400 text-xs mt-1.5">{errors.name}</p>}
@@ -121,7 +121,7 @@ export default function Contact() {
                     type="email"
                     value={form.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-text placeholder:text-text-muted/50 focus:border-primary/60 outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-text placeholder:text-text-muted/50 focus:border-primary/60 outline-none transition-colors"
                     placeholder="you@example.com"
                   />
                   {errors.email && <p className="text-red-400 text-xs mt-1.5">{errors.email}</p>}
@@ -137,7 +137,7 @@ export default function Contact() {
                     rows={5}
                     value={form.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-text placeholder:text-text-muted/50 focus:border-primary/60 outline-none transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-text placeholder:text-text-muted/50 focus:border-primary/60 outline-none transition-colors resize-none"
                     placeholder="What would you like to talk about?"
                   />
                   {errors.message && <p className="text-red-400 text-xs mt-1.5">{errors.message}</p>}

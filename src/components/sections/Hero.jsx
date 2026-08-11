@@ -104,7 +104,7 @@ export default function Hero() {
         >
           <div className="relative w-56 h-56 sm:w-72 sm:h-72 animate-float">
             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary to-secondary opacity-20 blur-2xl" />
-            <div className="relative w-full h-full rounded-full glass flex items-center justify-center overflow-hidden border border-white/10">
+            <div className="relative w-full h-full rounded-full glass flex items-center justify-center overflow-hidden border border-black/10 dark:border-white/10">
               <img
                 src={profileImage}
                 alt={profile.name}

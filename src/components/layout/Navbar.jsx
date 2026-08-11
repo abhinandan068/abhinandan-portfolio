@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import MobileMenu from './MobileMenu'
+import ThemeToggle from '../ui/ThemeToggle'
 
 const NAV_LINKS = [
   { id: 'about', label: 'About' },
@@ -64,12 +65,15 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <button
-            onClick={() => handleNavClick('contact')}
-            className="hidden md:inline-flex items-center px-5 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-primary to-secondary text-white shadow-glow hover:opacity-90 transition-opacity"
-          >
-            Let's Talk
-          </button>
+          <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
+            <button
+              onClick={() => handleNavClick('contact')}
+              className="inline-flex items-center px-5 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-primary to-secondary text-white shadow-glow hover:opacity-90 transition-opacity"
+            >
+              Let's Talk
+            </button>
+          </div>
 
           <button
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}

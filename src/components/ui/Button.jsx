@@ -4,7 +4,7 @@ const variants = {
   primary:
     'bg-gradient-to-r from-primary to-secondary text-white shadow-glow hover:shadow-[0_0_50px_rgba(139,92,246,0.35)]',
   outline:
-    'border border-white/15 text-text hover:border-primary/60 hover:bg-white/5',
+    'border border-black/15 dark:border-white/15 text-text hover:border-primary/60 hover:bg-black/5 dark:hover:bg-white/5',
   ghost: 'text-text-muted hover:text-text',
 }
 

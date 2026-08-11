@@ -32,7 +32,7 @@ export default function HeroBackground() {
       <svg
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        className="absolute inset-0 w-full h-full opacity-40"
+        className="absolute inset-0 w-full h-full opacity-20 dark:opacity-40"
       >
         {edges.map(([a, b], i) => (
           <motion.line

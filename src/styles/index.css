@@ -2,15 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Light theme (default) ─────────────────────────────── */
+:root {
+  --color-bg:         #FFFFFF;
+  --color-card:       #F8FAFC;
+  --color-text:       #0F172A;
+  --color-text-muted: #64748B;
+  --color-primary:    #3B82F6;
+  --color-secondary:  #8B5CF6;
+  --color-accent:     #16A34A;
+}
+
+/* ─── Dark theme ─────────────────────────────────────────── */
+.dark {
+  --color-bg:         #020617;
+  --color-card:       #0F172A;
+  --color-text:       #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-primary:    #3B82F6;
+  --color-secondary:  #8B5CF6;
+  --color-accent:     #22C55E;
+}
+
 * {
   scroll-behavior: smooth;
 }
 
 html,
 body {
-  background-color: #020617;
-  color: #f8fafc;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body {
@@ -25,36 +48,52 @@ h4,
   font-family: 'Space Grotesk', sans-serif;
 }
 
+/* ─── Scrollbar ──────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #3b82f6;
+  background: var(--color-primary);
   border-radius: 999px;
 }
 
+/* ─── Glass utility ──────────────────────────────────────── */
+/* Light mode: clean white-frosted glass */
 .glass {
+  background: rgba(248, 250, 252, 0.80);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* Dark mode: dark translucent glass (original style) */
+.dark .glass {
   background: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: none;
 }
 
+/* ─── Text gradient ──────────────────────────────────────── */
 .text-gradient {
-  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* ─── Focus ring ─────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
+/* ─── Reduced motion ─────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

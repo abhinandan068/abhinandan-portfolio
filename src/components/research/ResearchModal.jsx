@@ -93,7 +93,7 @@ export default function ResearchModal({ paper, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close research details"
-            className="rounded-full border border-white/10 bg-white/5 p-2 text-text-muted transition hover:border-primary/40 hover:text-text"
+            className="rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 p-2 text-text-muted transition hover:border-primary/40 hover:text-text"
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -119,7 +119,7 @@ export default function ResearchModal({ paper, onClose }) {
             </div>
           </div>
 
-          <div className="border-t border-white/10 pt-8">
+          <div className="border-t border-black/10 dark:border-white/10 pt-8">
             <h4 className="mb-4 font-display text-xl font-semibold text-text">
               Certificate
             </h4>
@@ -157,7 +157,7 @@ export default function ResearchModal({ paper, onClose }) {
 
 function InfoItem({ label, value }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+    <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.03] p-4">
       <p className="text-xs uppercase tracking-[0.18em] text-text-muted">{label}</p>
       <p className="mt-2 font-medium text-text">{value}</p>
     </div>

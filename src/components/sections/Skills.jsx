@@ -58,7 +58,7 @@ export default function Skills() {
                     {cat.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="text-xs font-medium px-3 py-1.5 rounded-full bg-white/5 text-text-muted border border-white/10"
+                        className="text-xs font-medium px-3 py-1.5 rounded-full bg-black/5 dark:bg-white/5 text-text-muted border border-black/10 dark:border-white/10"
                       >
                         {skill}
                       </span>

@@ -1,17 +1,18 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        bg: '#020617',
-        card: '#0F172A',
-        primary: '#3B82F6',
-        secondary: '#8B5CF6',
-        accent: '#22C55E',
+        bg:        'var(--color-bg)',
+        card:      'var(--color-card)',
+        primary:   'var(--color-primary)',
+        secondary: 'var(--color-secondary)',
+        accent:    'var(--color-accent)',
         text: {
-          DEFAULT: '#F8FAFC',
-          muted: '#94A3B8',
+          DEFAULT: 'var(--color-text)',
+          muted:   'var(--color-text-muted)',
         },
       },
       fontFamily: {

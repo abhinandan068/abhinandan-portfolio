@@ -27,8 +27,8 @@ export default function CertificatePreview({ pdf, title }) {
 
   return (
     <div ref={containerRef} className="w-full">
-      <div className="group overflow-hidden rounded-2xl border border-white/15 bg-white/5 shadow-card transition duration-300 hover:border-primary/40 hover:shadow-glow">
-        <div className="flex min-h-[320px] items-center justify-center bg-slate-950/60 p-3 sm:p-4">
+      <div className="group overflow-hidden rounded-2xl border border-black/15 dark:border-white/15 bg-black/5 dark:bg-white/5 shadow-card transition duration-300 hover:border-primary/40 hover:shadow-glow">
+        <div className="flex min-h-[320px] items-center justify-center bg-slate-100/80 dark:bg-slate-950/60 p-3 sm:p-4">
           {hasError ? (
             <p className="px-6 text-center text-sm text-text-muted">
               Certificate preview could not load. You can still view or download the PDF below.

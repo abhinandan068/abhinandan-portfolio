@@ -14,7 +14,7 @@ export default function ProjectCard({ project, index }) {
       className="glass rounded-2xl overflow-hidden shadow-card flex flex-col"
     >
       {/* Project image placeholder */}
-      <div className="relative h-44 bg-gradient-to-br from-primary/20 via-secondary/15 to-transparent flex items-center justify-center border-b border-white/5">
+      <div className="relative h-44 bg-gradient-to-br from-primary/20 via-secondary/15 to-transparent flex items-center justify-center border-b border-black/5 dark:border-white/5">
         <Layers className="text-text-muted/40" size={40} />
         <span className="absolute bottom-3 right-3 text-[10px] uppercase tracking-wider text-text-muted/60">
           Image placeholder
