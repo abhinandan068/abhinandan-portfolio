@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Phone, Mail, MapPin, Send, CheckCircle2 } from 'lucide-react'
+import { Phone, Mail, MapPin, Send, CheckCircle2, Loader2 } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { profile } from '../../data/profile'
 import { validateContactForm } from '../../utils/validateForm'
@@ -15,29 +15,50 @@ const CONTACT_ITEMS = [
   { icon: MapPin, label: 'Location', value: profile.location, href: null },
 ]
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moeadjgo'
+
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [submitError, setSubmitError] = useState(null)
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }))
+    if (submitError) setSubmitError(null)
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     const { isValid, errors: validationErrors } = validateContactForm(form)
     setErrors(validationErrors)
     if (!isValid) return
 
-    // NOTE: No backend is wired up yet. This currently just simulates a
-    // successful submission. Connect this to a form service (e.g. Formspree,
-    // EmailJS) or your own API endpoint to actually receive messages.
-    setSubmitted(true)
-    setForm({ name: '', email: '', message: '' })
-    setTimeout(() => setSubmitted(false), 4000)
+    setSending(true)
+    setSubmitError(null)
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+
+      if (response.ok) {
+        setSubmitted(true)
+        setForm({ name: '', email: '', message: '' })
+        setTimeout(() => setSubmitted(false), 4000)
+      } else {
+        setSubmitError('Something went wrong — please try again or email me directly at abhinandans2511@gmail.com')
+      }
+    } catch {
+      setSubmitError('Something went wrong — please try again or email me directly at abhinandans2511@gmail.com')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -143,8 +164,14 @@ export default function Contact() {
                   {errors.message && <p className="text-red-400 text-xs mt-1.5">{errors.message}</p>}
                 </div>
 
-                <Button type="submit" icon={submitted ? CheckCircle2 : Send} variant="primary" className="justify-center">
-                  {submitted ? 'Message Sent' : 'Send Message'}
+                <Button
+                  type="submit"
+                  icon={submitted ? CheckCircle2 : sending ? Loader2 : Send}
+                  variant="primary"
+                  className="justify-center"
+                  disabled={sending}
+                >
+                  {submitted ? 'Message Sent' : sending ? 'Sending...' : 'Send Message'}
                 </Button>
 
                 {submitted && (
@@ -154,6 +181,16 @@ export default function Contact() {
                     className="text-accent text-sm text-center"
                   >
                     Thanks for reaching out! I'll get back to you soon.
+                  </motion.p>
+                )}
+
+                {submitError && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-red-400 text-sm text-center"
+                  >
+                    {submitError}
                   </motion.p>
                 )}
               </form>
