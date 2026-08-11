@@ -11,7 +11,7 @@ export const profile = {
   shortTitle: 'Web Developer | Java Backend Enthusiast',
   location: 'Salem, Tamil Nadu, India',
   phone: '+91 93456 89464',
-  email: 'nandanabhi343@gmail.com',
+  email: 'abhinandans2511@gmail.com',
   github: 'https://github.com/abhinandan068',
   githubHandle: 'abhinandan068',
   linkedin: 'https://www.linkedin.com/in/abhinandan-s-715b662a2/',
