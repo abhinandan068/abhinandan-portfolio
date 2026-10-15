@@ -20,8 +20,9 @@ export const profile = {
     'Computer Science student with experience in Java, web, and mobile development. Built AI, AR, and full-stack applications with focus on backend systems.',
   aboutRewrite:
     "I'm a Computer Science undergraduate at Nandha Engineering College, currently building my foundation in Java and backend systems while shipping projects across AI, augmented reality, and full-stack web development. I like taking an idea from a system diagram to a working prototype — whether that's designing the response flow for an AI support agent, wiring up 3D visualization in an AR app, or building a booking platform end-to-end with the MERN stack. I'm also active in applied ML research, with one paper presented at an IEEE conference and another currently under review.",
-  // Google Drive direct-download URL. Update the file in Drive via "Manage versions"
-  // to keep this link working without any code changes.
+  // Google Drive resume URLs — same file ID used for both.
+  // Update the PDF via Drive → Manage versions; no code changes needed.
+  resumeViewUrl: 'https://drive.google.com/file/d/1H7sQBlJ77k75_yupVk3vKpT8V5e0-ryF/view?usp=sharing',
   resumeFileUrl: 'https://drive.google.com/uc?export=download&id=1H7sQBlJ77k75_yupVk3vKpT8V5e0-ryF',
   avatarPlaceholder: true, // TODO: replace with a real headshot in src/assets/images
 }

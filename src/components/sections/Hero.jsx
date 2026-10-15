@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { TypeAnimation } from 'react-type-animation'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
-import { Download, ArrowRight, Mail } from 'lucide-react'
+import { Eye, Download, ArrowRight, Mail } from 'lucide-react'
 import { profile } from '../../data/profile'
 import profileImage from '../../assets/images/Abhinandan.png'
 import Button from '../ui/Button'
@@ -51,14 +51,25 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-4 mb-8">
             <Button
               as="a"
+              href={profile.resumeViewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              icon={Eye}
+              variant="primary"
+            >
+              View Resume
+            </Button>
+            <Button
+              as="a"
               href={profile.resumeFileUrl}
               target="_blank"
               rel="noopener noreferrer"
               icon={Download}
-              variant="primary"
-            >
-              Download Resume
-            </Button>
+              iconPosition="left"
+              variant="ghost"
+              aria-label="Download Resume"
+              title="Download Resume"
+            />
             <Button
               variant="outline"
               icon={ArrowRight}
