@@ -52,7 +52,8 @@ export default function Hero() {
             <Button
               as="a"
               href={profile.resumeFileUrl}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               icon={Download}
               variant="primary"
             >
